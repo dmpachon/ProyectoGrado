@@ -1,0 +1,4 @@
+Usuario(id, nombre, correo, contraseña, rol)
+Reporte(id, usuario_id, latitud, longitud, fecha_hora, descripcion, estado)
+Zona(id, nombre, nivel_impacto)
+Notificacion(id, usuario_id, mensaje, fecha_envio)

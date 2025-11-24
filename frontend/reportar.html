@@ -1,0 +1,31 @@
+<h2>Reportar corte de energía</h2>
+
+<form id="formReporte">
+    <textarea id="descripcion" placeholder="Describe el corte"></textarea>
+    <input id="lat" placeholder="Latitud">
+    <input id="lon" placeholder="Longitud">
+    <button type="submit">Enviar</button>
+</form>
+
+<script>
+document.getElementById("formReporte").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    let data = {
+        descripcion: document.getElementById("descripcion").value,
+        latitud: parseFloat(document.getElementById("lat").value),
+        longitud: parseFloat(document.getElementById("lon").value)
+    };
+
+    let res = await fetch("http://localhost:5000/api/reportes/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer TU_TOKEN_AQUI"
+        },
+        body: JSON.stringify(data)
+    });
+
+    alert("Reporte enviado");
+});
+</script>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mapa de Cortes</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<h2>Reportes de Cortes de Energía</h2>
+
+<div id="map" style="height: 500px; width: 100%;"></div>
+
+<script>
+    let map = L.map('map').setView([4.965, -73.91], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {}).addTo(map);
+
+    fetch("http://localhost:5000/api/reportes/")
+        .then(res => res.json())
+        .then(data => {
+            data.forEach(rep => {
+                let point = rep.ubicacion.match(/\((.*?)\)/)[1].split(" ");
+                let lon = parseFloat(point[0]);
+                let lat = parseFloat(point[1]);
+
+                L.marker([lat, lon])
+                    .addTo(map)
+                    .bindPopup(rep.descripcion);
+            });
+        });
+</script>
+</body>
+</html>
